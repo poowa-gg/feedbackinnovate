@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThinkTankovate - Innovation Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen">
+        <div class="login-container">
+            <h1>🚀 ThinkTankovate</h1>
+            <p>Team Innovation Hub</p>
+            <form id="loginForm">
+                <input type="email" id="emailInput" placeholder="Email" required>
+                <input type="password" id="passwordInput" placeholder="Password" required>
+                <button type="submit">Login</button>
+                <p class="error-message" id="loginError"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="screen hidden">
+        <header>
+            <h1>🚀 ThinkTankovate</h1>
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-tab="innovations">Innovations</button>
+                <button class="nav-tab" data-tab="feedback">Company Feedback</button>
+            </nav>
+            <button id="logoutBtn">Logout</button>
+        </header>
+
+        <main>
+            <!-- Innovations Tab -->
+            <div id="innovationsTab" class="tab-content active">
+                <!-- New Idea Form -->
+                <section class="new-idea-section">
+                    <h2>Share Your Innovation</h2>
+                    <form id="ideaForm">
+                        <input type="text" id="ideaTitle" placeholder="Idea Title" required>
+                        <textarea id="ideaDescription" placeholder="Describe your innovative idea..." required></textarea>
+                        <input type="text" id="authorName" placeholder="Your Name" required>
+                        <button type="submit">Post Idea</button>
+                    </form>
+                </section>
+
+                <!-- Ideas List -->
+                <section class="ideas-section">
+                    <h2>Innovation Board</h2>
+                    <div id="ideasContainer"></div>
+                </section>
+            </div>
+
+            <!-- Company Feedback Tab -->
+            <div id="feedbackTab" class="tab-content">
+                <!-- New Feedback Form -->
+                <section class="new-feedback-section">
+                    <h2>Share Company Feedback</h2>
+                    <p class="section-description">Help us improve by sharing your thoughts, suggestions, and concerns</p>
+                    <form id="companyFeedbackForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="feedbackAuthor">Your Name *</label>
+                                <input type="text" id="feedbackAuthor" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="feedbackCategory">Category *</label>
+                                <select id="feedbackCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="workplace">Workplace Environment</option>
+                                    <option value="management">Management & Leadership</option>
+                                    <option value="processes">Processes & Procedures</option>
+                                    <option value="culture">Company Culture</option>
+                                    <option value="benefits">Benefits & Compensation</option>
+                                    <option value="tools">Tools & Resources</option>
+                                    <option value="communication">Communication</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="feedbackSubject">Subject *</label>
+                            <input type="text" id="feedbackSubject" placeholder="Brief summary of your feedback" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="feedbackMessage">Your Feedback *</label>
+                            <textarea id="feedbackMessage" placeholder="Share your detailed feedback here..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="feedbackType">Type *</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="feedbackType" value="suggestion" required>
+                                    <span>💡 Suggestion</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="feedbackType" value="concern" required>
+                                    <span>⚠️ Concern</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="feedbackType" value="appreciation" required>
+                                    <span>👏 Appreciation</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="feedbackType" value="complaint" required>
+                                    <span>🚨 Complaint</span>
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Feedback</button>
+                    </form>
+                </section>
+
+                <!-- Feedback List -->
+                <section class="feedback-list-section">
+                    <div class="section-header">
+                        <h2>Team Feedback</h2>
+                        <div class="filter-group">
+                            <select id="categoryFilter">
+                                <option value="all">All Categories</option>
+                                <option value="workplace">Workplace Environment</option>
+                                <option value="management">Management & Leadership</option>
+                                <option value="processes">Processes & Procedures</option>
+                                <option value="culture">Company Culture</option>
+                                <option value="benefits">Benefits & Compensation</option>
+                                <option value="tools">Tools & Resources</option>
+                                <option value="communication">Communication</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <select id="typeFilter">
+                                <option value="all">All Types</option>
+                                <option value="suggestion">Suggestions</option>
+                                <option value="concern">Concerns</option>
+                                <option value="appreciation">Appreciations</option>
+                                <option value="complaint">Complaints</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="companyFeedbackContainer"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
